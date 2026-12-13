@@ -1,6 +1,6 @@
 /* TEAM */
 Owner, Developer: Eka Danar Arrasyid
-Role: Software Engineer, Web Developer, Production & Maintenance Administrator
+Role: Production Planner, Web Developer
 Location: Bekasi, Indonesia
 Contact: edanararrasyid@gmail.com
 X (Twitter): https://x.com/DanarrArrsyd

@@ -37,7 +37,7 @@ function describeProject(item) {
   const url = `${SITE}/portfolio-detail.html?id=${encodeURIComponent(item.id)}`;
   const title = `${item.title} — Eka Danar Arrasyid`;
   const desc = item.description || `Studi kasus project ${item.title} oleh Eka Danar Arrasyid.`;
-  const image = item.thumbnail_url || `${SITE}/assets/bot_avatar.png`;
+  const image = item.thumbnail_url || `${SITE}/assets/og-planner.png`;
 
   document.title = title;
   setMeta('link[rel="canonical"]', 'href', url);
