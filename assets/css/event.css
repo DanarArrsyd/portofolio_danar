@@ -59,7 +59,7 @@
 .placeholder-icon-wrap { font-size: 22px; color: var(--text-3); opacity: 0.4; }
 .placeholder-text {
   font-family: var(--font-body); font-size: 10px;
-  color: var(--text-3); opacity: 0.6;
+  color: var(--text-3);
   text-transform: uppercase; letter-spacing: 1px;
 }
 

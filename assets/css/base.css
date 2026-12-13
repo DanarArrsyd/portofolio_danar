@@ -77,8 +77,11 @@
   --border:       #d4d4d3;
   --border-mid:   #c2c2c1;
   --text-1:       #1c1c1a;
-  --text-2:       #6e6e6c;
-  --text-3:       #a8a8a6;
+  /* Both greys pass 4.5:1 (WCAG AA) on --bg and --bg-surface. --text-deco
+     does not: large headings and punctuation only, never small text. */
+  --text-2:       #525250;
+  --text-3:       #676765;
+  --text-deco:    #868684;
 
   /* Status — same muted tones as the admin dashboard, not a saturated
      green/red dropped in from outside the grey-studio palette. */
@@ -309,7 +312,7 @@ body.cur-lens .cursor-dot { opacity: 0 !important; }
   color: var(--bg);
   opacity: 0; transform: translateY(16px);
 }
-.pt-label i { color: var(--text-3); font-style: normal; }
+.pt-label i { color: var(--text-deco); font-style: normal; }
 
 .page-transition.pt-in {
   transform: translateY(0);
@@ -384,7 +387,7 @@ html.pt-arrive .page-transition .pt-label { opacity: 1; transform: none; }
   animation: plWords 1.3s cubic-bezier(0.76, 0, 0.24, 1) forwards;
 }
 .preloader-words span { display: block; height: 1.15em; color: var(--bg); }
-.preloader-words i { color: var(--text-3); font-style: normal; }
+.preloader-words i { color: var(--text-deco); font-style: normal; }
 
 /* Each move is centred on a fifth of the timeline (20%, 40%, 60%, 80%), so
    every greeting — including the first and last, which only get half a
@@ -437,7 +440,7 @@ html.pt-nogreet .preloader { display: none; }
   color: var(--text-1); text-decoration: none; letter-spacing: -0.4px;
   z-index: 1002; position: relative;
 }
-.site-logo em { color: var(--text-3); font-style: normal; }
+.site-logo em { color: var(--text-deco); font-style: normal; }
 
 /* ── MENU TOGGLE ────────────────────────────────────────────── */
 /* Sits outside <header> in the markup on purpose. The header carries a
@@ -554,7 +557,7 @@ html.nav-open #cb-tip {
   display: block;
   font-family: var(--font-body); font-size: 10px; font-weight: 450;
   text-transform: uppercase; letter-spacing: 0.18em;
-  color: rgba(255,255,255,0.4);
+  color: rgba(255,255,255,0.6);
   margin-bottom: 10px;
 }
 .nav-stripe {
@@ -590,7 +593,7 @@ html.nav-open #cb-tip {
 
 .nav-link-num {
   font-family: var(--font-body); font-size: 10px; font-weight: 450;
-  color: rgba(255,255,255,0.35); letter-spacing: 0.08em;
+  color: rgba(255,255,255,0.6); letter-spacing: 0.08em;
   flex-shrink: 0;
 }
 /* Marks the page you are on, and follows the cursor down the list on hover —
@@ -672,13 +675,13 @@ html.nav-open .menu-toggle:hover { background: #fff; }
 .nav-social-row { display: flex; gap: 24px; }
 .nav-social {
   font-family: var(--font-body); font-size: 10px; font-weight: 450;
-  color: rgba(255,255,255,0.45); text-decoration: none;
+  color: rgba(255,255,255,0.65); text-decoration: none;
   text-transform: uppercase; letter-spacing: 0.1em;
   transition: color 0.2s;
 }
 .nav-social:hover { color: var(--bg); }
 .nav-footer-loc {
-  font-size: 10px; color: rgba(255,255,255,0.35);
+  font-size: 10px; color: rgba(255,255,255,0.6);
   text-transform: uppercase; letter-spacing: 0.1em;
 }
 
@@ -711,7 +714,7 @@ html.nav-open .menu-toggle:hover { background: #fff; }
   font-weight: 450; line-height: 1.05; letter-spacing: -1px;
   color: var(--text-1); margin-bottom: 10px;
 }
-.page-title span { color: var(--text-3); }
+.page-title span { color: var(--text-deco); }
 .page-subtitle {
   font-family: var(--font-body); font-size: 12.5px; font-weight: 450;
   color: var(--text-2); letter-spacing: 0.3px;
@@ -763,7 +766,7 @@ html.nav-open .menu-toggle:hover { background: #fff; }
   text-align: center; padding: 72px 24px; color: var(--text-3);
 }
 .state-box i { font-size: 20px; margin-bottom: 12px; display: block; opacity: 0.4; }
-.state-box p { font-family: var(--font-body); font-size: 13px; opacity: 0.7; }
+.state-box p { font-family: var(--font-body); font-size: 13px; }
 .spin { animation: spinAnim 0.9s linear infinite; }
 
 /* ── KEYFRAMES ──────────────────────────────────────────────── */

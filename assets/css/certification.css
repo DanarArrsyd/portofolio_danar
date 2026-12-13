@@ -81,7 +81,7 @@
 .cert-frame { font-size: 24px; color: var(--text-3); opacity: 0.4; }
 .cert-placeholder-label {
   font-family: var(--font-body); font-size: 10px;
-  color: var(--text-3); opacity: 0.6;
+  color: var(--text-3);
   text-transform: uppercase; letter-spacing: 1px;
 }
 

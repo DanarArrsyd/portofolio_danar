@@ -71,7 +71,7 @@ const STYLES = `
   #cb-root {
     --cb-accent:#1c1c1a; --cb-accent-dark:#3a3a38; --cb-bg:#f0f0ef;
     --cb-surface:#e8e8e7; --cb-border:#d4d4d3; --cb-text:#1c1c1a;
-    --cb-muted:#6e6e6c; --cb-radius:10px;
+    --cb-muted:#676765; --cb-radius:10px;
     --cb-shadow:0 12px 44px rgba(28,28,26,0.16);
     --cb-font:"General Sans",system-ui,sans-serif;
     --cb-body:"General Sans",system-ui,sans-serif;
