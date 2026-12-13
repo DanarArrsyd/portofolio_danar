@@ -89,8 +89,8 @@ const STYLES = `
   #cb-tip{position:fixed;bottom:38px;right:92px;background:var(--cb-accent);color:var(--cb-bg);padding:8px 14px;border-radius:6px;font-family:var(--cb-font);font-size:12px;font-weight:450;white-space:nowrap;z-index:9998;opacity:0;pointer-events:none;transition:opacity .25s}
   #cb-tip::after{content:'';position:absolute;right:-8px;top:50%;transform:translateY(-50%);border:5px solid transparent;border-left-color:var(--cb-accent)}
   #cb-tip.show{opacity:1}
-  #cb-win{position:fixed;bottom:94px;right:28px;width:360px;max-height:580px;border-radius:var(--cb-radius);background:var(--cb-bg);border:1px solid var(--cb-border);box-shadow:var(--cb-shadow);display:flex;flex-direction:column;z-index:9998;overflow:hidden;opacity:0;transform:translateY(20px) scale(.95);pointer-events:none;transition:opacity .28s,transform .28s cubic-bezier(.34,1.2,.64,1)}
-  #cb-win.open{opacity:1;transform:translateY(0) scale(1);pointer-events:all}
+  #cb-win{position:fixed;bottom:94px;right:28px;width:360px;max-height:580px;border-radius:var(--cb-radius);background:var(--cb-bg);border:1px solid var(--cb-border);box-shadow:var(--cb-shadow);display:flex;flex-direction:column;z-index:9998;overflow:hidden;opacity:0;transform:translateY(20px) scale(.95);visibility:hidden;pointer-events:none;transition:opacity .28s,transform .28s cubic-bezier(.34,1.2,.64,1),visibility .28s}
+  #cb-win.open{opacity:1;visibility:visible;transform:translateY(0) scale(1);pointer-events:all}
   .cb-hdr{display:flex;align-items:center;gap:10px;padding:14px 16px;background:var(--cb-accent);color:var(--cb-bg);flex-shrink:0}
   .cb-av{width:36px;height:36px;border-radius:50%;background:rgba(240,240,239,.16);display:flex;align-items:center;justify-content:center;font-family:var(--cb-display);font-weight:450;font-size:14px;flex-shrink:0;overflow:hidden}
   .cb-av img{width:100%;height:100%;object-fit:cover;border-radius:50%}
@@ -248,11 +248,11 @@ class EkaChatbot {
         w.innerHTML = `
           <div id="cb-tip">${_rand(TOOLTIP_MSGS)}</div>
           <div id="cb-notif"></div>
-          <button id="cb-bubble" aria-label="Chatbot">
+          <button id="cb-bubble" aria-label="Chatbot" aria-expanded="false" aria-controls="cb-win">
             <i class="fas fa-comment-dots cb-ic"></i>
             <i class="fas fa-times cb-ix"></i>
           </button>
-          <div id="cb-win" role="dialog">
+          <div id="cb-win" role="dialog" aria-label="Chat dengan Danar Alter">
             <div class="cb-hdr">
               <div class="cb-av" id="cb-av">${this.avatarUrl ? `<img src="${this.avatarUrl}" alt="Danar">` : 'D'}</div>
               <div class="cb-hi">
@@ -260,7 +260,7 @@ class EkaChatbot {
                 <div class="cb-hs"><span class="cb-dot"></span>Online — Versi Digital</div>
               </div>
               <div class="cb-acts">
-                <button class="cb-ibtn" id="cb-clr" title="Reset"><i class="fas fa-rotate-right"></i></button>
+                <button class="cb-ibtn" id="cb-clr" title="Reset" aria-label="Reset percakapan"><i class="fas fa-rotate-right"></i></button>
               </div>
             </div>
             <div id="cb-tbar">
@@ -275,7 +275,7 @@ class EkaChatbot {
             <div class="cb-msgs" id="cb-msgs" data-lenis-prevent></div>
             <div class="cb-sugg" id="cb-sugg"></div>
             <div class="cb-iarea">
-              <textarea id="cb-inp" placeholder="Tanya apa aja tentang Danar..." rows="1" maxlength="${MAX_INPUT_CHAR}"></textarea>
+              <textarea id="cb-inp" aria-label="Pesan" placeholder="Tanya apa aja tentang Danar..." rows="1" maxlength="${MAX_INPUT_CHAR}"></textarea>
               <button id="cb-snd" aria-label="Kirim"><i class="fas fa-paper-plane"></i></button>
             </div>
             <div id="cb-counter" style="display:none">0 / ${MAX_INPUT_CHAR}</div>
@@ -287,6 +287,11 @@ class EkaChatbot {
         document.getElementById('cb-bubble').onclick = () => this._toggle();
         document.getElementById('cb-snd').onclick    = () => this._send();
         document.getElementById('cb-clr').onclick    = () => this._reset();
+        document.addEventListener('keydown', e => {
+            if (e.key !== 'Escape' || !this.open) return;
+            this._toggle();
+            document.getElementById('cb-bubble').focus();
+        });
         const inp = document.getElementById('cb-inp');
         inp.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); this._send(); } };
         inp.oninput   = () => {
@@ -526,6 +531,13 @@ class EkaChatbot {
         } finally {
             this.loading = false;
             document.getElementById('cb-snd').disabled = false;
+            this._focusInput();
+        }
+    }
+
+    // On a phone, focusing the field opens the keyboard over the reply.
+    _focusInput() {
+        if (this.open && window.matchMedia('(hover: hover)').matches) {
             document.getElementById('cb-inp')?.focus();
         }
     }
@@ -615,11 +627,12 @@ class EkaChatbot {
     _toggle() {
         this.open = !this.open;
         document.getElementById('cb-bubble').classList.toggle('open', this.open);
+        document.getElementById('cb-bubble').setAttribute('aria-expanded', String(this.open));
         document.getElementById('cb-win').classList.toggle('open', this.open);
         document.getElementById('cb-notif').classList.add('hidden');
         document.getElementById('cb-tip').classList.remove('show');
         if (this.open) {
-            setTimeout(() => document.getElementById('cb-inp')?.focus(), 300);
+            setTimeout(() => this._focusInput(), 300);
             this._scroll();
         }
     }

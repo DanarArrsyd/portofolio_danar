@@ -110,7 +110,8 @@
   opacity: 0; transform: translateX(-6px);
   transition: opacity 0.22s, transform 0.22s;
 }
-.pf-row:hover .pf-link { opacity: 1; transform: translateX(0); }
+.pf-row:hover .pf-link,
+.pf-link:focus-visible { opacity: 1; transform: translateX(0); }
 .pf-link i { font-size: 9px; }
 
 /* ── RESPONSIVE ─────────────────────────────────────────────── */

@@ -4,6 +4,9 @@ trackVisit();
 
     function isPDF(url) { return url && url.toLowerCase().includes('.pdf'); }
 
+    const lightbox = document.getElementById('lightbox');
+    let lightboxOpener = null;
+
     function openLightbox(thumbnailUrl, originalUrl) {
       const isFilePDF = isPDF(originalUrl);
       document.getElementById('lightboxImg').src = thumbnailUrl;
@@ -15,7 +18,28 @@ trackVisit();
       } else {
         pdfLabel.style.display = 'none';
       }
-      document.getElementById('lightbox').classList.add('open');
+      lightbox.classList.add('open');
+      // Keep focus and scrolling inside the preview while it is open.
+      lightboxOpener = document.activeElement;
+      setBackground(true);
+      document.getElementById('lightboxClose').focus();
+    }
+
+    function closeLightbox() {
+      if (!lightbox.classList.contains('open')) return;
+      lightbox.classList.remove('open');
+      setBackground(false);
+      lightboxOpener?.focus({ preventScroll: true });
+    }
+
+    function setBackground(locked) {
+      ['main-content', 'cb-root', 'menuToggle'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.inert = locked;
+      });
+      document.body.style.overflow = locked ? 'hidden' : '';
+      const lenis = window.Motion?.lenis?.();
+      if (lenis) locked ? lenis.stop() : lenis.start();
     }
 
     async function loadCertifications() {
@@ -40,7 +64,8 @@ trackVisit();
         const isFilePDF   = isPDF(originalUrl);
 
         const previewArea = displayImg
-          ? `<div class="cert-img-wrap"
+          ? `<div class="cert-img-wrap" role="button" tabindex="0"
+               aria-label="Lihat sertifikat ${c.cert_name}"
                data-thumbnail="${displayImg}"
                data-original="${originalUrl || ''}"
                data-is-pdf="${isFilePDF}">
@@ -74,51 +99,22 @@ trackVisit();
       }).join('');
 
       document.querySelectorAll('.cert-img-wrap[data-thumbnail]').forEach(wrap => {
-        wrap.addEventListener('click', () => {
-          openLightbox(wrap.dataset.thumbnail, wrap.dataset.original);
+        const open = () => openLightbox(wrap.dataset.thumbnail, wrap.dataset.original);
+        wrap.addEventListener('click', () => { wrap.focus({ preventScroll: true }); open(); });
+        wrap.addEventListener('keydown', e => {
+          if (e.key !== 'Enter' && e.key !== ' ') return;
+          e.preventDefault();
+          open();
         });
       });
     }
 
-    document.getElementById('lightboxClose').addEventListener('click', () => document.getElementById('lightbox').classList.remove('open'));
-    document.getElementById('lightbox').addEventListener('click', e => {
-      if (e.target === document.getElementById('lightbox')) document.getElementById('lightbox').classList.remove('open');
+    document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', e => {
+      if (e.target === lightbox) closeLightbox();
     });
     document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') document.getElementById('lightbox').classList.remove('open');
+      if (e.key === 'Escape') closeLightbox();
     });
 
     loadCertifications();
-
-(function() {
-    const hamburger = document.getElementById('hamburger');
-    const sidebar   = document.getElementById('sidebar');
-    const backdrop  = document.getElementById('nav-backdrop');
-    if (!hamburger || !sidebar || !backdrop) return;
-
-    function openMenu() {
-      sidebar.classList.add('open');
-      backdrop.classList.add('visible');
-      hamburger.classList.add('open');
-      hamburger.setAttribute('aria-expanded', 'true');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeMenu() {
-      sidebar.classList.remove('open');
-      backdrop.classList.remove('visible');
-      hamburger.classList.remove('open');
-      hamburger.setAttribute('aria-expanded', 'false');
-      document.body.style.overflow = '';
-    }
-
-    hamburger.addEventListener('click', () => {
-      sidebar.classList.contains('open') ? closeMenu() : openMenu();
-    });
-
-    backdrop.addEventListener('click', closeMenu);
-
-    window.addEventListener('resize', () => {
-      if (window.innerWidth > 768) closeMenu();
-    });
-  })();

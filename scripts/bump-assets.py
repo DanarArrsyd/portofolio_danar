@@ -31,11 +31,12 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
-# href/src="./assets/css/x.css?v=..." in the HTML pages. The "./" is optional:
+# href/src="./assets/css/x.css?v=..." in the HTML pages. The "./" is optional
+# (404.html uses "/", since it is served at any depth):
 # the pages are inconsistent about it, and a reference written bare would
 # otherwise slip through unstamped.
 HTML_REF = re.compile(
-    r'((?:href|src)="(?:\./)?'
+    r'((?:href|src)="(?:\.?/)?'
     r'(assets/(?:css|js)/[\w-]+\.(?:css|js)|chatbot\.js|supabase\.js)'
     r')(?:\?v=[\w.-]+)?"'
 )

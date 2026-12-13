@@ -28,36 +28,41 @@ async function loadWork() {
     const year  = item.created_at ? new Date(item.created_at).getFullYear() : '';
     const cat   = TYPE_LABEL[item.type] || item.type || '';
     return `
-      <li class="work-item" data-img="${item.thumbnail_url || ''}"
-          style="animation-delay:${0.08 * i}s">
-        <span class="work-item-name">${item.title}</span>
-        <span class="work-item-cat">${cat}</span>
-        <span class="work-item-year">${year}</span>
+      <li>
+        <a class="work-item" href="portfolio-detail.html?id=${item.id}"
+           data-img="${item.thumbnail_url || ''}" style="animation-delay:${0.08 * i}s">
+          <span class="work-item-name">${item.title}</span>
+          <span class="work-item-cat">${cat}</span>
+          <span class="work-item-year">${year}</span>
+        </a>
       </li>`;
   }).join('');
 
-  /* Reveal items on scroll */
-  const obs = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
-  }, { threshold: 0.15 });
-  workList.querySelectorAll('.work-item').forEach(el => obs.observe(el));
+  const items = workList.querySelectorAll('.work-item');
+  // A finished animation that fills forwards outranks the hover styles, so
+  // hand the resting state over to a class once it ends.
+  items.forEach(el => el.addEventListener('animationend', () => el.classList.add('shown'), { once: true }));
+  revealOnScroll(items);
 
   /* Hover image effect */
   if (workHoverImg) {
     document.addEventListener('mousemove', e => {
       hoverImgX = e.clientX;
       hoverImgY = e.clientY;
-      workHoverImg.style.left = (hoverImgX + 24) + 'px';
+      // 260px wide plus a margin: keep it on screen near the right edge.
+      workHoverImg.style.left = Math.min(hoverImgX + 24, window.innerWidth - 272) + 'px';
       workHoverImg.style.top  = (hoverImgY - 80) + 'px';
     });
 
-    workList.querySelectorAll('.work-item').forEach(item => {
+    items.forEach(item => {
       const imgSrc = item.dataset.img;
       item.addEventListener('mouseenter', () => {
-        if (imgSrc) {
-          workHoverImg.src = imgSrc;
-          workHoverImg.classList.add('show');
-        }
+        if (!imgSrc) return;
+        workHoverImg.src = imgSrc;
+        // Wait for the picture, or the frame flashes up empty first.
+        workHoverImg.decode()
+          .then(() => { if (item.matches(':hover')) workHoverImg.classList.add('show'); })
+          .catch(() => {});
       });
       item.addEventListener('mouseleave', () => {
         workHoverImg.classList.remove('show');
@@ -83,7 +88,7 @@ async function loadTeasers() {
   renderExp(expRes.data || []);
   renderSkills(skillRes.data || []);
   renderCreds(certRes.data || [], eventRes.data || []);
-  revealSections();
+  revealOnScroll(document.querySelectorAll('.home-section'));
 }
 
 function renderCvButton(p) {
@@ -186,13 +191,16 @@ function renderCreds(certs, events) {
    intersection, so a section that goes from below the viewport to above it
    in one jump (anchor link, restored scroll position) never fires and stays
    at opacity 0 permanently. Testing absolute position covers both cases. */
-function revealSections() {
-  const pending = new Set(document.querySelectorAll('.home-section'));
+function revealOnScroll(els) {
+  const pending = new Set(els);
   let queued = false;
 
   function sweep() {
     queued = false;
-    const limit = window.innerHeight * 0.88;
+    // At the end of the page nothing can rise past the line any more, so
+    // whatever is left (the footer row) has to appear now.
+    const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+    const limit = atEnd ? Infinity : window.innerHeight * 0.88;
     pending.forEach(s => {
       const r = s.getBoundingClientRect();
       if (r.top < limit || r.bottom < 0) { s.classList.add('visible'); pending.delete(s); }

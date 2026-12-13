@@ -87,13 +87,17 @@
       raf = requestAnimationFrame(loop);
     })(performance.now());
 
-    function addHover(el) {
-      el.addEventListener('mouseenter', () => document.body.classList.add('cur-hover'));
-      el.addEventListener('mouseleave', () => document.body.classList.remove('cur-hover'));
-      el.addEventListener('mousedown',  () => document.body.classList.add('cur-click'));
-      el.addEventListener('mouseup',    () => document.body.classList.remove('cur-click'));
-    }
-    document.querySelectorAll('a, button, [role="button"]').forEach(addHover);
+    /* Delegated, so links rendered later from Supabase get the same cursor
+       states, and a control removed under the pointer cannot leave them stuck. */
+    const CONTROLS = 'a, button, [role="button"]';
+    const controlAt = e => e.target instanceof Element && e.target.closest(CONTROLS);
+    document.addEventListener('mouseover', e => {
+      document.body.classList.toggle('cur-hover', !!controlAt(e));
+    }, { passive: true });
+    document.addEventListener('mousedown', e => {
+      if (controlAt(e)) document.body.classList.add('cur-click');
+    });
+    document.addEventListener('mouseup', () => document.body.classList.remove('cur-click'));
 
     /* ── TEXT LENS MAGNIFY ────────────────────────────────────
        Real magnification (a live clone, not a filter) so hovered
@@ -335,12 +339,19 @@
        magnetic hover writes. .is-ready (base.css) drops that animation once
        the last link has landed, handing the property over.
 
-       Timings mirror the stylesheet: 0.21s is the last nth-child delay plus
+       Timings mirror the stylesheet: 0.24s is the last nth-child delay plus
        0.55s of animation on the way in; 0.8s is the panel's own transition on
        the way out — pulling .is-ready any earlier would snap the links back
        to their parked position in full view of the closing panel. */
     const linksList = overlay.querySelector('.nav-links-list');
     let readyTimer;
+
+    // The panel is only moved off-screen while closed, so without inert its
+    // links stay in the tab order where nobody can see them.
+    const main = document.getElementById('main-content');
+    overlay.inert = true;
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-controls', overlay.id);
 
     const setMenu = open => {
       menuOpen = open;
@@ -348,11 +359,23 @@
       overlay.classList.toggle('is-open', open);
       document.documentElement.classList.toggle('nav-open', open);
       document.body.style.overflow = open ? 'hidden' : '';
+      // Every way of closing the menu ends here, so scrolling can never stay
+      // locked after the panel is gone.
+      pauseScroll(open);
+
+      toggle.setAttribute('aria-expanded', String(open));
+      if (!open && overlay.contains(document.activeElement)) {
+        toggle.focus({ preventScroll: true });
+      }
+      overlay.inert = !open;
+      if (main) main.inert = open;
+      const chat = document.getElementById('cb-root');
+      if (chat) chat.inert = open;
 
       if (!linksList) return;
       clearTimeout(readyTimer);
       if (open) {
-        readyTimer = setTimeout(() => linksList.classList.add('is-ready'), 800);
+        readyTimer = setTimeout(() => linksList.classList.add('is-ready'), 840);
       } else {
         readyTimer = setTimeout(() => {
           linksList.classList.remove('is-ready');
@@ -386,7 +409,9 @@
     });
 
     document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && menuOpen) toggle.click();
+      if (e.key !== 'Escape' || !menuOpen) return;
+      setMenu(false);
+      toggle.focus({ preventScroll: true });
     });
   }
 
@@ -492,31 +517,43 @@
       curtain.classList.remove('pt-in');
       document.documentElement.classList.remove('pt-in');
       document.documentElement.classList.remove('pt-arrive');
+      // goTo() stopped Lenis on the way out; without this the page comes back
+      // from the Back button unable to scroll.
+      pauseScroll(false);
     });
   }
 
-  document.querySelectorAll('a[href]').forEach(a => {
-    const href = a.getAttribute('href');
-    if (!href || href.startsWith('#') || href.startsWith('mailto') ||
-        href.startsWith('tel') || href.startsWith('http') ||
-        a.target === '_blank') return;
-    if (href.endsWith('.html') || href === '/' || href.endsWith('/')) {
-      a.addEventListener('mouseenter', () => prefetch(href), { once: true });
-      a.addEventListener('touchstart',  () => prefetch(href), { once: true, passive: true });
-      a.addEventListener('click', e => {
-        // Let the browser handle open-in-new-tab / new-window itself.
-        //
-        // `e.button != null` rather than `e.button !== 0`: a click that
-        // carries no button property at all — which some touch and
-        // assistive-tech paths produce — would fail the strict test and
-        // fall straight through to a plain navigation with no transition.
-        if (e.defaultPrevented) return;
-        if (e.button != null && e.button !== 0) return;
-        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-        e.preventDefault();
-        goTo(href, a);
-      });
-    }
+  /* The in-site page a link leads to, or null for anything the browser should
+     handle by itself. Query strings count: project pages are ?id= links. */
+  function pageHref(a) {
+    const href = a && a.getAttribute('href');
+    if (!href || a.target === '_blank' || a.hasAttribute('download') ||
+        /^(#|[a-z][a-z0-9+.-]*:|\/\/)/i.test(href)) return null;
+    const path = href.split(/[?#]/)[0];
+    return path.endsWith('.html') || path.endsWith('/') ? href : null;
+  }
+
+  /* Delegated rather than bound per link: most links on the site arrive from
+     Supabase after this script has run, and used to miss the transition. */
+  const linkAt = e => e.target instanceof Element ? e.target.closest('a[href]') : null;
+  ['mouseover', 'touchstart'].forEach(type => {
+    document.addEventListener(type, e => prefetch(pageHref(linkAt(e))), { passive: true });
+  });
+  document.addEventListener('click', e => {
+    // Let the browser handle open-in-new-tab / new-window itself.
+    //
+    // `e.button != null` rather than `e.button !== 0`: a click that
+    // carries no button property at all — which some touch and
+    // assistive-tech paths produce — would fail the strict test and
+    // fall straight through to a plain navigation with no transition.
+    if (e.defaultPrevented) return;
+    if (e.button != null && e.button !== 0) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = linkAt(e);
+    const href = pageHref(a);
+    if (!href) return;
+    e.preventDefault();
+    goTo(href, a);
   });
 
   /* ── CUSTOM CONTEXT MENU ──────────────────────────────────
@@ -535,8 +572,8 @@
     { icon: 'fa-rotate-right',    label: 'Muat Ulang',   action: () => location.reload() },
     { icon: 'fa-link',            label: 'Salin Link',   action: copyLink },
     { divider: true },
-    { icon: 'fa-house',           label: 'Home',         action: () => goTo('index.html') },
-    { icon: 'fa-briefcase',       label: 'Portfolio',    action: () => goTo('portfolio.html') },
+    { icon: 'fa-house',           label: 'Home',         action: () => goTo('/index.html') },
+    { icon: 'fa-briefcase',       label: 'Portfolio',    action: () => goTo('/portfolio.html') },
     { icon: 'fa-envelope',        label: 'Kontak Gw',    action: () => { location.href = 'mailto:edanararrasyid@gmail.com'; } },
   ];
 
@@ -582,6 +619,10 @@
 
   let cmShownAt = 0;
   document.addEventListener('contextmenu', e => {
+    // Leave the native menu where it does something this one cannot: paste in
+    // a field, open a link in a new tab, copy the selected text.
+    const native = e.target instanceof Element && e.target.closest('a[href], input, textarea');
+    if (native || String(getSelection())) { hideMenu(); return; }
     e.preventDefault();
     cmShownAt = Date.now();
     showMenu(e.clientX, e.clientY);

@@ -585,6 +585,7 @@ html.nav-open #cb-tip {
 .nav-links-list li:nth-child(5) .nav-link { animation-delay: 0.15s; }
 .nav-links-list li:nth-child(6) .nav-link { animation-delay: 0.18s; }
 .nav-links-list li:nth-child(7) .nav-link { animation-delay: 0.21s; }
+.nav-links-list li:nth-child(8) .nav-link { animation-delay: 0.24s; }
 .nav-link:hover { color: rgba(255,255,255,0.55); }
 
 .nav-link-num {
@@ -728,10 +729,13 @@ html.nav-open .menu-toggle:hover { background: #fff; }
   opacity: 0; transform: scale(0.96) translateY(-4px);
   transform-origin: top left;
   pointer-events: none;
-  transition: opacity 0.16s ease, transform 0.18s cubic-bezier(0.22,1,0.36,1);
+  visibility: hidden;   /* keeps the closed menu out of the tab order */
+  transition: opacity 0.16s ease, transform 0.18s cubic-bezier(0.22,1,0.36,1),
+              visibility 0.18s;
 }
 .ctx-menu.open {
   opacity: 1; transform: scale(1) translateY(0);
+  visibility: visible;
   pointer-events: all;
 }
 .ctx-item {
@@ -863,6 +867,14 @@ html.no-motion [data-reveal],
   /* 9px keeps each link at 49px — still clear of the 44px touch minimum. */
   .nav-link { font-size: clamp(22px, 6.4vw, 32px); letter-spacing: -0.4px; padding: 9px 0; }
   .nav-overlay-footer { margin-top: 28px; gap: 12px; }
+  /* Small text links get a taller invisible hit area; nothing moves. */
+  .hs-all, .work-all, .footer-email, .footer-socials a, .pf-link,
+  .cert-link, .contact-social, .about-social, .exp-toggle { position: relative; }
+  .hs-all::after, .work-all::after, .footer-email::after,
+  .footer-socials a::after, .pf-link::after, .cert-link::after,
+  .contact-social::after, .about-social::after, .exp-toggle::after {
+    content: ''; position: absolute; inset: -12px -6px;
+  }
   .page-header { padding: 40px 20px 20px; }
   .page-title  { letter-spacing: -0.8px; }
   #main-content { padding-top: var(--header-height); }

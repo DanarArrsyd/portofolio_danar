@@ -50,33 +50,3 @@ trackVisit();
     }
 
     loadSkills();
-
-(function() {
-      const hamburger = document.getElementById('hamburger');
-      const sidebar   = document.getElementById('sidebar');
-      const backdrop  = document.getElementById('nav-backdrop');
-      if (!hamburger || !sidebar || !backdrop) return;
-
-      function openMenu() {
-        sidebar.classList.add('open');
-        backdrop.classList.add('visible');
-        hamburger.classList.add('open');
-        hamburger.setAttribute('aria-expanded', 'true');
-        document.body.style.overflow = 'hidden';
-      }
-
-      function closeMenu() {
-        sidebar.classList.remove('open');
-        backdrop.classList.remove('visible');
-        hamburger.classList.remove('open');
-        hamburger.setAttribute('aria-expanded', 'false');
-        document.body.style.overflow = '';
-      }
-
-      hamburger.addEventListener('click', () => {
-        sidebar.classList.contains('open') ? closeMenu() : openMenu();
-      });
-
-      backdrop.addEventListener('click', closeMenu);
-      window.addEventListener('resize', () => { if (window.innerWidth > 768) closeMenu(); });
-    })();

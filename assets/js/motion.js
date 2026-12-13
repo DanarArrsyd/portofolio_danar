@@ -57,16 +57,7 @@
       });
     });
 
-    /* The nav overlay locks body scroll — Lenis needs telling too. */
-    const menuToggle = document.getElementById('menuToggle');
-    if (menuToggle) {
-      menuToggle.addEventListener('click', () => {
-        // site.js has already flipped the class by the time this fires.
-        menuToggle.classList.contains('is-open') ? lenis.stop() : lenis.start();
-      });
-      document.querySelectorAll('.nav-overlay .nav-link')
-        .forEach(l => l.addEventListener('click', () => lenis.start()));
-    }
+    // The nav panel stops and restarts Lenis from site.js (setMenu).
   }
 
   /* ── SCROLL REVEAL ──────────────────────────────────────────
@@ -89,7 +80,10 @@
 
   function sweep() {
     sweepQueued = false;
-    const limit = window.innerHeight * 0.88;
+    // At the end of the page nothing can rise past the line any more, so
+    // whatever is left (the footer row) has to appear now.
+    const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+    const limit = atEnd ? Infinity : window.innerHeight * 0.88;
     pending.forEach(el => {
       const r = el.getBoundingClientRect();
       // Entering from below, or already scrolled past above.

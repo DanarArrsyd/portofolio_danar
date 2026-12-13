@@ -249,7 +249,8 @@
 /* Bottom bar */
 .hero-bottom {
   display: flex; justify-content: space-between; align-items: center;
-  padding: 28px 0 48px;
+  /* Bottom space lifts the buttons clear of the fixed chat bubble. */
+  padding: 28px 0 104px;
   opacity: 0;
   animation: fadeUp 0.5s ease 0.55s forwards;
   /* Sits over the figure, and its rule is drawn as two segments above. */
@@ -322,10 +323,12 @@
   padding: 20px 0;
   border-bottom: 1px solid var(--border);
   opacity: 0; transform: translateY(10px);
-  transition: background 0.18s;
+  text-decoration: none;
+  transition: background 0.18s, opacity 0.18s;
 }
-.work-item:first-child { border-top: 1px solid var(--border); }
+.work-list li:first-child .work-item { border-top: 1px solid var(--border); }
 .work-item.visible { animation: fadeUp 0.5s ease forwards; }
+.work-item.shown { animation: none; opacity: 1; transform: none; }
 .work-list:hover .work-item { opacity: 0.3; }
 .work-list:hover .work-item:hover { opacity: 1; background: var(--bg-surface); }
 
@@ -513,7 +516,10 @@
 .footer-email:hover { color: var(--text-1); border-color: var(--text-1); }
 .footer-email i { font-size: 10px; }
 
-.footer-meta { display: flex; justify-content: space-between; align-items: flex-end; }
+.footer-meta {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  padding-right: 42px;   /* clears the fixed chat bubble */
+}
 .footer-socials { display: flex; gap: 20px; flex-wrap: wrap; }
 .footer-socials a {
   font-size: 10px; color: var(--text-3); text-decoration: none;
@@ -578,5 +584,5 @@
   .work-item-cat { display: none; }
   .home-footer { padding: 40px 20px 36px; }
   .footer-big { letter-spacing: -1.5px; }
-  .footer-meta { flex-direction: column; gap: 20px; align-items: flex-start; }
+  .footer-meta { flex-direction: column; gap: 20px; align-items: flex-start; padding-right: 0; }
 }

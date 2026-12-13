@@ -6,7 +6,7 @@ trackVisit();
     const typeBadge = { org: 'badge-org',  event: 'badge-event', comp: 'badge-comp' };
     const typeIcon  = { org: 'fas fa-users', event: 'fas fa-calendar-check', comp: 'fas fa-trophy' };
 
-    let allData = [];
+    let allData = null;   // null until the first load finishes
 
     async function loadEvents() {
       const grid = document.getElementById('eventGrid');
@@ -21,7 +21,14 @@ trackVisit();
       }
 
       allData = data;
-      renderCards(data);
+      applyFilter();
+    }
+
+    // Reads the active tab, so a tab picked while data is still loading holds.
+    function applyFilter() {
+      if (!allData) return;
+      const filter = document.querySelector('.filter-tab.active').dataset.filter;
+      renderCards(filter === 'all' ? allData : allData.filter(d => d.type === filter));
     }
 
     function renderCards(data) {
@@ -64,41 +71,7 @@ trackVisit();
       if (!tab) return;
       document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
       tab.classList.add('active');
-      const filter = tab.dataset.filter;
-      renderCards(filter === 'all' ? allData : allData.filter(d => d.type === filter));
+      applyFilter();
     });
 
     loadEvents();
-
-(function() {
-    const hamburger = document.getElementById('hamburger');
-    const sidebar   = document.getElementById('sidebar');
-    const backdrop  = document.getElementById('nav-backdrop');
-    if (!hamburger || !sidebar || !backdrop) return;
-
-    function openMenu() {
-      sidebar.classList.add('open');
-      backdrop.classList.add('visible');
-      hamburger.classList.add('open');
-      hamburger.setAttribute('aria-expanded', 'true');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeMenu() {
-      sidebar.classList.remove('open');
-      backdrop.classList.remove('visible');
-      hamburger.classList.remove('open');
-      hamburger.setAttribute('aria-expanded', 'false');
-      document.body.style.overflow = '';
-    }
-
-    hamburger.addEventListener('click', () => {
-      sidebar.classList.contains('open') ? closeMenu() : openMenu();
-    });
-
-    backdrop.addEventListener('click', closeMenu);
-
-    window.addEventListener('resize', () => {
-      if (window.innerWidth > 768) closeMenu();
-    });
-  })();

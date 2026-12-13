@@ -124,13 +124,13 @@ trackVisit();
 
           <!-- Informasi Personal -->
           <section class="about-section">
-            <span class="about-section-label">Informasi<br>Personal</span>
+            <span class="about-section-label">Informasi <br>Personal</span>
             <div class="about-section-body">${infoRowsHtml}</div>
           </section>
 
           <!-- Minat -->
           <section class="about-section">
-            <span class="about-section-label">Minat &amp;<br>Ketertarikan</span>
+            <span class="about-section-label">Minat &amp; <br>Ketertarikan</span>
             <div class="about-section-body">
               <div class="about-interests">${interestsHtml}</div>
             </div>
@@ -139,14 +139,14 @@ trackVisit();
           <!-- Pendidikan -->
           ${eduRowsHtml ? `
           <section class="about-section">
-            <span class="about-section-label">Riwayat<br>Pendidikan</span>
+            <span class="about-section-label">Riwayat <br>Pendidikan</span>
             <div class="about-section-body">${eduRowsHtml}</div>
           </section>` : ''}
 
           <!-- Sosial -->
           ${socialLinksHtml ? `
           <section class="about-section">
-            <span class="about-section-label">Temukan<br>Gw Di</span>
+            <span class="about-section-label">Temukan <br>Gw Di</span>
             <div class="about-section-body">
               <div class="about-socials">${socialLinksHtml}</div>
             </div>
@@ -156,33 +156,3 @@ trackVisit();
     }
 
     loadProfil();
-
-(function() {
-    const hamburger = document.getElementById('hamburger');
-    const sidebar   = document.getElementById('sidebar');
-    const backdrop  = document.getElementById('nav-backdrop');
-    if (!hamburger || !sidebar || !backdrop) return;
-
-    function openMenu() {
-      sidebar.classList.add('open');
-      backdrop.classList.add('visible');
-      hamburger.classList.add('open');
-      hamburger.setAttribute('aria-expanded', 'true');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeMenu() {
-      sidebar.classList.remove('open');
-      backdrop.classList.remove('visible');
-      hamburger.classList.remove('open');
-      hamburger.setAttribute('aria-expanded', 'false');
-      document.body.style.overflow = '';
-    }
-
-    hamburger.addEventListener('click', () => {
-      sidebar.classList.contains('open') ? closeMenu() : openMenu();
-    });
-
-    backdrop.addEventListener('click', closeMenu);
-    window.addEventListener('resize', () => { if (window.innerWidth > 768) closeMenu(); });
-  })();

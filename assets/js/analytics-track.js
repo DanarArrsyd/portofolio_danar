@@ -21,6 +21,8 @@ const PAGE_SLUGS = {
 };
 
 export async function trackVisit() {
+  // Local and preview copies share the live database; keep them out of the stats.
+  if (location.hostname !== 'www.edanararrasyid.my.id') return;
   try {
     const page = PAGE_SLUGS[location.pathname];
     if (!page) return; // unknown path (e.g. 404) — don't track

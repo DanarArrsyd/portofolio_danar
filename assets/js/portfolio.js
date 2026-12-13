@@ -8,7 +8,7 @@ trackVisit();
       other: { label: 'Lainnya', icon: 'fas fa-box-open',  cls: 'badge-other' },
     };
 
-    let allItems = [];
+    let allItems = null;   // null until the first load finishes
 
     // ══════════════════════════════════════════════════════════
     // SCREENSHOT LOADER — mShots (primary) → Microlink → icon
@@ -88,7 +88,14 @@ trackVisit();
       }
 
       allItems = data;
-      renderGrid(data);
+      applyFilter();
+    }
+
+    // Reads the active button, so one picked while data is still loading holds.
+    function applyFilter() {
+      if (!allItems) return;
+      const filter = document.querySelector('.filter-btn.active').dataset.filter;
+      renderGrid(filter === 'all' ? allItems : allItems.filter(i => i.type === filter));
     }
 
     function renderGrid(items) {
@@ -133,9 +140,7 @@ trackVisit();
       btn.addEventListener('click', () => {
         document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        const filter   = btn.dataset.filter;
-        const filtered = filter === 'all' ? allItems : allItems.filter(i => i.type === filter);
-        renderGrid(filtered);
+        applyFilter();
       });
     });
 
