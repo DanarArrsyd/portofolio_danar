@@ -5,7 +5,7 @@ trackVisit();
     const TYPE_CONFIG = {
       web:   { label: 'Web Dev', icon: 'fas fa-code',      cls: 'badge-web'   },
       design:{ label: 'Design',  icon: 'fas fa-pen-ruler', cls: 'badge-design'},
-      other: { label: 'Lainnya', icon: 'fas fa-box-open',  cls: 'badge-other' },
+      other: { label: 'Other', icon: 'fas fa-box-open',  cls: 'badge-other' },
     };
 
     let allItems = null;   // null until the first load finishes
@@ -79,11 +79,11 @@ trackVisit();
         .order('created_at', { ascending: false });
 
       if (error) {
-        el.innerHTML = `<div class="state-box"><i class="fas fa-triangle-exclamation"></i><p>Gagal memuat data.</p></div>`;
+        el.innerHTML = `<div class="state-box"><i class="fas fa-triangle-exclamation"></i><p>Couldn't load the projects. Please refresh the page.</p></div>`;
         return;
       }
       if (!data || data.length === 0) {
-        el.innerHTML = `<div class="state-box"><i class="fas fa-folder-open"></i><p>Belum ada karya yang dipublikasikan.</p></div>`;
+        el.innerHTML = `<div class="state-box"><i class="fas fa-folder-open"></i><p>No projects published yet.</p></div>`;
         return;
       }
 
@@ -101,7 +101,7 @@ trackVisit();
     function renderGrid(items) {
       const el = document.getElementById('portfolioContent');
       if (items.length === 0) {
-        el.innerHTML = `<div class="state-box"><i class="fas fa-filter"></i><p>Tidak ada item di kategori ini.</p></div>`;
+        el.innerHTML = `<div class="state-box"><i class="fas fa-filter"></i><p>No projects in this category.</p></div>`;
         return;
       }
 
@@ -122,7 +122,7 @@ trackVisit();
               <h2 class="pf-title">${item.title}</h2>
               ${item.description ? `<p class="pf-desc">${item.description}</p>` : ''}
               ${tagsHtml ? `<div class="pf-tags">${tagsHtml}</div>` : ''}
-              <a href="portfolio-detail.html?id=${item.id}" class="pf-link">Lihat detail <i class="fas fa-arrow-right"></i></a>
+              <a href="portfolio-detail.html?id=${item.id}" class="pf-link">View details <i class="fas fa-arrow-right"></i></a>
             </div>
           </section>`;
       }).join('');

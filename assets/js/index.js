@@ -18,7 +18,7 @@ async function loadWork() {
     .limit(4);
 
   if (error || !data || data.length === 0) {
-    workList.innerHTML = `<li class="state-box"><p>Belum ada karya.</p></li>`;
+    workList.innerHTML = `<li class="state-box"><p>No projects yet.</p></li>`;
     return;
   }
 
@@ -116,9 +116,9 @@ function renderAbout(p, eduList) {
   const yearsLearning = eduStart ? new Date().getFullYear() - eduStart : null;
 
   const stats = [
-    age           ? { n: age,                 l: 'Usia (thn)' }   : null,
-    yearsLearning ? { n: yearsLearning + '+', l: 'Thn Belajar' }  : null,
-    eduList.length? { n: eduList.length,      l: 'Pendidikan' }   : null,
+    age           ? { n: age,                 l: 'Years old' }   : null,
+    yearsLearning ? { n: yearsLearning + '+', l: 'Years studying' }  : null,
+    eduList.length? { n: eduList.length,      l: 'Schools' }   : null,
   ].filter(Boolean);
 
   statsEl.innerHTML = stats.map(s => `
@@ -134,7 +134,7 @@ function renderExp(list) {
 
   el.innerHTML = list.slice(0, 4).map(e => `
     <a href="experience.html" class="he-row">
-      <span class="he-period">${e.period_start} — ${e.is_active ? 'Saat Ini' : (e.period_end || '')}</span>
+      <span class="he-period">${e.period_start} — ${e.is_active ? 'Present' : (e.period_end || '')}</span>
       <span class="he-title">${e.job_title}</span>
       <span class="he-company">${e.company}</span>
       <i class="fas fa-arrow-right he-arrow"></i>
@@ -179,7 +179,7 @@ function renderCreds(certs, events) {
       <span class="hc-sub">${c.issuer}${c.issued_date ? ' · ' + c.issued_date : ''}</span>
     </a>`).join('');
 
-  const typeLabel = { org: 'Organisasi', event: 'Event', comp: 'Kompetisi' };
+  const typeLabel = { org: 'Organization', event: 'Event', comp: 'Competition' };
   eventList.innerHTML = events.slice(0, 3).map(e => `
     <a href="event.html" class="hc-row">
       <span class="hc-name">${e.name}</span>

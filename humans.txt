@@ -10,6 +10,6 @@ GitHub: https://github.com/Danar52
 Behance: https://www.behance.net/ekadanararrasyid
 
 /* SITE */
-Last update: 2026/07/06
-Language: Indonesian
+Last update: 2026/12/14
+Language: English
 Hosting: Vercel

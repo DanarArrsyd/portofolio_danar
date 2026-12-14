@@ -1,13 +1,13 @@
 {
   "name": "Eka Danar Arrasyid — Portfolio",
   "short_name": "Danar Portfolio",
-  "description": "Portfolio Eka Danar Arrasyid, Production Planner di Bekasi.",
+  "description": "Portfolio of Eka Danar Arrasyid, Production Planner in Bekasi, Indonesia.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#f0f0ef",
   "theme_color": "#f0f0ef",
-  "lang": "id",
+  "lang": "en",
   "icons": [
     {
       "src": "/assets/bot_avatar.png",

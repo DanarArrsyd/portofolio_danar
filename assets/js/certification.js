@@ -50,7 +50,7 @@ trackVisit();
         .order('sort_order');
 
       if (error || !data || data.length === 0) {
-        grid.innerHTML = `<div class="state-box" style="grid-column:1/-1"><i class="fas fa-triangle-exclamation"></i><p>Gagal memuat data.</p></div>`;
+        grid.innerHTML = `<div class="state-box" style="grid-column:1/-1"><i class="fas fa-triangle-exclamation"></i><p>Couldn't load the certificates. Please refresh the page.</p></div>`;
         return;
       }
 
@@ -65,7 +65,7 @@ trackVisit();
 
         const previewArea = displayImg
           ? `<div class="cert-img-wrap" role="button" tabindex="0"
-               aria-label="Lihat sertifikat ${c.cert_name}"
+               aria-label="View certificate: ${c.cert_name}"
                data-thumbnail="${displayImg}"
                data-original="${originalUrl || ''}"
                data-is-pdf="${isFilePDF}">
@@ -73,13 +73,13 @@ trackVisit();
                ${isFilePDF ? `<span class="pdf-badge"><i class="fas fa-file-pdf"></i> PDF</span>` : ''}
                <div class="cert-zoom-overlay ${isFilePDF ? 'pdf-overlay' : ''}">
                  <i class="fas fa-magnifying-glass-plus"></i>
-                 <span>${isFilePDF ? 'Lihat Preview' : 'Lihat Sertifikat'}</span>
+                 <span>${isFilePDF ? 'View Preview' : 'View Certificate'}</span>
                </div>
              </div>`
           : `<div class="cert-img-wrap" style="cursor:default">
                <div class="cert-img-placeholder">
                  <div class="cert-frame"><i class="fas fa-certificate"></i></div>
-                 <span class="cert-placeholder-label">Belum ada file</span>
+                 <span class="cert-placeholder-label">No file yet</span>
                </div>
              </div>`;
 
@@ -92,7 +92,7 @@ trackVisit();
               <p class="cert-name">${c.cert_name}</p>
               <div class="cert-footer">
                 <span class="cert-date">${c.issued_date || '—'}</span>
-                ${c.cert_url ? `<a href="${c.cert_url}" target="_blank" class="cert-link">Verifikasi <i class="fas fa-arrow-right"></i></a>` : ''}
+                ${c.cert_url ? `<a href="${c.cert_url}" target="_blank" class="cert-link">Verify <i class="fas fa-arrow-right"></i></a>` : ''}
               </div>
             </div>
           </section>`;

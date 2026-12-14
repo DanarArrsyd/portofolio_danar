@@ -16,52 +16,47 @@ const MAX_INPUT_CHAR = 300;
 // ─────────────────────────────────────────────────────────────────────────
 
 const SUGGESTIONS_INIT = [
-    'Tech stack lo apa aja?',
-    'Cerita dong soal project Kenco!',
-    'Lo pernah juara lomba coding?',
-    'Gimana cara kontak atau hire lo?',
+    "What's your tech stack?",
+    'Tell me about the Kenco project',
+    'Have you won a coding competition?',
+    'How can I contact or hire you?',
 ];
 
 const DYNAMIC_SUGGESTIONS = {
-    skills:        ['Skill mana yang paling lo andelin?', 'Lo bisa desain juga?', 'Gimana cara lo belajar skill itu?'],
-    portfolio:     ['Tech stack project Kenco apa aja?', 'Bisa gw lihat websitenya?', 'Lo lagi ngerjain project baru?'],
-    experience:    ['Kerja di manufaktur sambil kuliah berat ga?', 'Lo handle berapa role di Kenco?', 'Ada tips kerja sambil kuliah?'],
-    contact:       ['Bisa langsung DM lo?', 'Lo open buat freelance atau collab?', 'Email lo apa?'],
-    education:     ['Jurusan TI di UPB gimana?', 'Lo aktif organisasi di kampus?', 'KP lo di mana rencananya?'],
-    certification: ['Sertif Dicoding lo yang mana aja?', 'Cisco Networking Basic susah ga?', 'Rekomendasiin platform belajar dong'],
-    tech:          ['HTML CSS JS cukup buat web dev sekarang?', 'PHP vs Node.js pilih mana?', 'Roadmap web dev buat pemula dari mana?'],
-    career:        ['Tips kerja di industri manufaktur?', 'Fresh grad IT bisa langsung kerja di mana?', 'CV yang bagus buat IT itu kayak gimana?'],
-    design:        ['Lo pakai Canva buat apa aja?', 'Gimana cara belajar UI/UX dari nol?', 'Portfolio desain yang bagus itu kayak gimana?'],
-    bisnis:        ['Tips dapet klien pertama buat freelancer?', 'Cara mulai bisnis digital yang simpel?', 'Digital marketing buat pemula mulai dari mana?'],
-    office:        ['Excel lo pake buat apa di kerjaan?', 'Google Spreadsheet vs Excel mending mana?', 'Tips Excel buat non-IT?'],
-    achievement:   ['Kompetisi NCT itu ngoding apa aja?', 'Persiapan lo sebelum lomba gimana?', 'Lo ikut lomba lagi ga ke depannya?'],
-    general:       ['Lagi sibuk ngerjain apa sekarang?', 'Skill apa yang lagi lo pelajarin?', 'Ada tips buat mahasiswa TI semester awal?'],
+    skills:        ['Which skill are you best at?', 'Can you design too?', 'How did you learn those skills?'],
+    portfolio:     ['What tech stack does the Kenco project use?', 'Can I see the website?', 'Are you working on anything new?'],
+    experience:    ['Is it hard to work in manufacturing while studying?', 'What roles have you had at Kenco?', 'Any tips for working while studying?'],
+    contact:       ['Can I message you directly?', 'Are you open to freelance or collaboration?', "What's your email?"],
+    education:     ['What is studying Informatics at UPB like?', 'Are you active in campus organizations?', 'Where do you plan to do your internship?'],
+    certification: ['Which Dicoding certificates do you have?', 'Is Cisco Networking Basics hard?', 'Can you recommend a learning platform?'],
+    tech:          ['Are HTML, CSS, and JS enough for web dev today?', 'PHP or Node.js?', 'Where should a web dev beginner start?'],
+    career:        ['Any tips for working in manufacturing?', 'Where can a fresh IT graduate work?', 'What makes a good IT CV?'],
+    design:        ['What do you use Canva for?', 'How do I learn UI/UX from scratch?', 'What makes a good design portfolio?'],
+    bisnis:        ['How do freelancers get their first client?', 'What is a simple way to start a digital business?', 'Where do I start with digital marketing?'],
+    office:        ['What do you use Excel for at work?', 'Google Sheets or Excel?', 'Excel tips for non-IT people?'],
+    achievement:   ['What was the NCT competition about?', 'How did you prepare for it?', 'Will you join another competition?'],
+    general:       ['What are you working on now?', 'What skill are you learning?', 'Any tips for first-year IT students?'],
 };
 
 const TOOLTIP_MSGS = [
-    'Hei! Ada yang bisa gw bantu? 👋',
-    'Tanya apa aja soal gw!',
-    'Psst, gw online nih 👀',
-    'Mau tau skill gw? Tanya aja!',
+    'Hi! Can I help with anything? 👋',
+    'Ask me anything about me!',
+    "Psst, I'm online 👀",
+    'Curious about my skills? Just ask!',
 ];
 
 const ERROR_OVERLOAD = [
-    'Server lagi overload, coba lagi bentar 🔄',
-    'API-nya lagi antri panjang, tunggu sebentar ya.',
-    'Lagi rame banget nih, retry dulu deh.',
-    'Waduh padet banget nih, bentar ya.',
+    'The server is overloaded. Please try again in a moment 🔄',
+    'The queue is long right now. Please wait a bit.',
+    "It's really busy right now. Please retry shortly.",
 ];
 const ERROR_BACKEND = [
-    'Backend nge-lag, ketik ulang ya 😅',
-    'Ada gangguan di server, coba sekali lagi.',
-    'Hmm ada yang aneh di balik layar, kirim ulang pesan lo.',
-    'Server lagi drama, coba lagi deh.',
+    'Something went wrong on the server. Please send that again 😅',
+    'The server had a problem. Please try once more.',
 ];
 const ERROR_NETWORK = [
-    'Koneksi putus, cek internet lo dulu 📡',
-    'Gagal nyambung ke server, refresh dulu bro.',
-    'Network error nih, coba lagi sebentar.',
-    'Sinyal ilang kayaknya, coba lagi ya.',
+    'Connection lost. Please check your internet 📡',
+    "Couldn't reach the server. Please refresh and try again.",
 ];
 
 const _rand = arr => arr[Math.floor(Math.random() * arr.length)];
@@ -205,17 +200,17 @@ function md(raw) {
 function detectTopic(t) {
     t = t.toLowerCase();
     if (/skill|stack|tool|framework|html|css|javascript|php|mysql|bootstrap|bisa apa/.test(t))       return 'skills';
-    if (/project|portfolio|karya|bikin|develop|website|app|kenco/.test(t))                           return 'portfolio';
-    if (/kerja|intern|freelance|pengalaman|magang|manufaktur|produksi|maintenance|planning/.test(t))  return 'experience';
-    if (/kontak|hire|collab|email|wa|whatsapp|hubungi|rate/.test(t))                                 return 'contact';
-    if (/kuliah|kampus|universitas|semester|jurusan|upb|pelita bangsa|kp/.test(t))                   return 'education';
+    if (/project|portfolio|karya|bikin|develop|website|\bapp\b|kenco/.test(t))                           return 'portfolio';
+    if (/kerja|intern|freelance|experience|manufacturing|production|pengalaman|magang|manufaktur|produksi|maintenance|planning/.test(t))  return 'experience';
+    if (/kontak|contact|reach me|hire|collab|email|\bwa\b|whatsapp|hubungi|\brate\b/.test(t))                                 return 'contact';
+    if (/kuliah|study|campus|university|kampus|universitas|semester|jurusan|upb|pelita bangsa|\bkp\b/.test(t))                   return 'education';
     if (/sertifik|certif|dicoding|cisco|credly|kursus|networking/.test(t))                           return 'certification';
     if (/excel|word|powerpoint|spreadsheet|office|google sheet/.test(t))                             return 'office';
-    if (/juara|lomba|kompetisi|nct|fast|ngoding cepat|qcc|achievement/.test(t))                      return 'achievement';
+    if (/juara|competition|2nd place|lomba|kompetisi|nct|fast|ngoding cepat|qcc|achievement/.test(t))                      return 'achievement';
     if (/laravel|codeigniter|react|vue|next|python|golang|roadmap|belajar coding|bahasa pemrograman/.test(t)) return 'tech';
-    if (/cv|resume|fresh.?grad|karir|gaji|hiring|rekrut|industri|wfh|remote/.test(t))                return 'career';
-    if (/desain|design|figma|ui|ux|canva|adobe|warna|tipografi|branding|logo/.test(t))               return 'design';
-    if (/bisnis|klien|marketing|jualan|digital|startup|umkm|duit|income/.test(t))                    return 'bisnis';
+    if (/\bcv\b|resume|fresh.?grad|career|karir|gaji|hiring|rekrut|industri|wfh|remote/.test(t))                return 'career';
+    if (/desain|design|figma|\bui\b|\bux\b|canva|adobe|warna|tipografi|branding|logo/.test(t))               return 'design';
+    if (/bisnis|business|client|klien|marketing|jualan|digital|startup|umkm|duit|income/.test(t))                    return 'bisnis';
     return 'general';
 }
 
@@ -252,19 +247,19 @@ class EkaChatbot {
             <i class="fas fa-comment-dots cb-ic"></i>
             <i class="fas fa-times cb-ix"></i>
           </button>
-          <div id="cb-win" role="dialog" aria-label="Chat dengan Danar Alter">
+          <div id="cb-win" role="dialog" aria-label="Chat with Danar Alter">
             <div class="cb-hdr">
               <div class="cb-av" id="cb-av">${this.avatarUrl ? `<img src="${this.avatarUrl}" alt="Danar">` : 'D'}</div>
               <div class="cb-hi">
                 <div class="cb-hn">Danar Alter</div>
-                <div class="cb-hs"><span class="cb-dot"></span>Online — Versi Digital</div>
+                <div class="cb-hs"><span class="cb-dot"></span>Online, digital version</div>
               </div>
               <div class="cb-acts">
-                <button class="cb-ibtn" id="cb-clr" title="Reset" aria-label="Reset percakapan"><i class="fas fa-rotate-right"></i></button>
+                <button class="cb-ibtn" id="cb-clr" title="Reset" aria-label="Reset conversation"><i class="fas fa-rotate-right"></i></button>
               </div>
             </div>
             <div id="cb-tbar">
-              <span class="cb-tlbl" id="cb-tlbl">0 / ${MAX_HISTORY} pesan</span>
+              <span class="cb-tlbl" id="cb-tlbl">0 / ${MAX_HISTORY} messages</span>
               <div class="cb-ttrack"><div class="cb-tfill" id="cb-tfill" style="width:0%"></div></div>
             </div>
             <!-- data-lenis-prevent: Lenis intercepts wheel events on the
@@ -275,8 +270,8 @@ class EkaChatbot {
             <div class="cb-msgs" id="cb-msgs" data-lenis-prevent></div>
             <div class="cb-sugg" id="cb-sugg"></div>
             <div class="cb-iarea">
-              <textarea id="cb-inp" aria-label="Pesan" placeholder="Tanya apa aja tentang Danar..." rows="1" maxlength="${MAX_INPUT_CHAR}"></textarea>
-              <button id="cb-snd" aria-label="Kirim"><i class="fas fa-paper-plane"></i></button>
+              <textarea id="cb-inp" aria-label="Message" placeholder="Ask me anything..." rows="1" maxlength="${MAX_INPUT_CHAR}"></textarea>
+              <button id="cb-snd" aria-label="Send"><i class="fas fa-paper-plane"></i></button>
             </div>
             <div id="cb-counter" style="display:none">0 / ${MAX_INPUT_CHAR}</div>
           </div>`;
@@ -329,9 +324,9 @@ class EkaChatbot {
     _greeting() {
         const { name, portfolioCount } = this.ctx;
         return _rand([
-            `Yo! Gw ${name} — versi digital 🤖\nTanya soal skills, project, pengalaman, atau cara kontak gw.`,
-            `Hei! Gw ${name}, versi digital.\nMau tau soal skill, karya, atau pengalaman gw? Tanya aja langsung.`,
-            `Sup! Gw ${name} versi digital 🤖\n${portfolioCount > 0 ? `Gw punya ${portfolioCount} project di portfolio. ` : ''}Gas tanya apa aja!`,
+            `Hey! I'm ${name}, the digital version 🤖\nAsk about my skills, projects, experience, or how to contact me.`,
+            `Hi! I'm ${name}, the digital version.\nWant to know about my skills, work, or experience? Just ask.`,
+            `Hello! I'm ${name}, the digital version 🤖\n${portfolioCount > 0 ? `I have ${portfolioCount} projects in my portfolio. ` : ''}Ask me anything!`,
         ]);
     }
 
@@ -353,7 +348,7 @@ class EkaChatbot {
         if (!fill || !lbl) return;
         fill.style.width = pct + '%';
         fill.className   = 'cb-tfill' + (pct >= 100 ? ' danger' : pct >= 66 ? ' warn' : '');
-        lbl.textContent  = `${count} / ${MAX_HISTORY} pesan`;
+        lbl.textContent  = `${count} / ${MAX_HISTORY} messages`;
     }
 
     _renderSugg(list) {
@@ -405,7 +400,7 @@ class EkaChatbot {
         if (!text || this.loading) return;
 
         if (text.length > MAX_INPUT_CHAR) {
-            this._addBot(`Pesannya kepanjangan — maksimal ${MAX_INPUT_CHAR} karakter ya 😄`);
+            this._addBot(`That message is too long. The limit is ${MAX_INPUT_CHAR} characters 😄`);
             return;
         }
 
@@ -576,7 +571,7 @@ class EkaChatbot {
         const retryWrap = document.createElement('div');
         retryWrap.className = 'cb-retry-wrap';
         retryWrap.innerHTML = `
-          <button class="cb-retry" data-retry title="Kirim ulang pesan">
+          <button class="cb-retry" data-retry title="Resend message">
             <i class="fas fa-rotate-right"></i>
           </button>`;
         msgs.appendChild(retryWrap);
@@ -602,8 +597,8 @@ class EkaChatbot {
         div.innerHTML = `
           <div class="cb-mav">${this._av()}</div>
           <div class="cb-bbl">
-            Lagi rame nih 🔄 Auto-retry dalam <strong id="${id}-s">${sec}</strong>s...
-            <span style="opacity:.5;font-size:11px;display:block;margin-top:3px">Percobaan ${attempt} dari ${max}</span>
+            It's busy right now 🔄 Retrying in <strong id="${id}-s">${sec}</strong>s...
+            <span style="opacity:.5;font-size:11px;display:block;margin-top:3px">Attempt ${attempt} of ${max}</span>
           </div>`;
         msgs.appendChild(div);
         this._scroll();

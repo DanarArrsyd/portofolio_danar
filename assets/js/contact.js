@@ -54,13 +54,13 @@ form.addEventListener('submit', async (e) => {
   const message = document.getElementById('c_message').value.trim();
 
   if (!name || !email || !message) {
-    setFormMsg('Nama, email, dan pesan wajib diisi.', 'error');
+    setFormMsg('Please fill in your name, email, and message.', 'error');
     return;
   }
 
   const btn = document.getElementById('contactSubmitBtn');
   btn.disabled = true;
-  btn.textContent = 'Mengirim...';
+  btn.textContent = 'Sending...';
   setFormMsg('', '');
 
   const { error } = await supabase.from('messages').insert({
@@ -71,23 +71,23 @@ form.addEventListener('submit', async (e) => {
   });
 
   btn.disabled = false;
-  btn.textContent = 'Kirim Pesan';
+  btn.textContent = 'Send Message';
 
   if (error) {
-    setFormMsg('Gagal mengirim pesan. Coba lagi bentar.', 'error');
+    setFormMsg("Your message couldn't be sent. Please try again in a moment.", 'error');
     return;
   }
 
   form.reset();
   fitMessage();          // reset() empties it but leaves the grown height
-  setFormMsg('Pesan terkirim. Gw bakal balas secepatnya.', 'success');
+  setFormMsg("Message sent. I'll get back to you soon.", 'success');
 
   // Brief on-button confirmation, then back to normal — the message line
   // alone was easy to miss right under a button that had already reverted.
-  btn.innerHTML = '<i class="fas fa-check"></i> Terkirim';
+  btn.innerHTML = '<i class="fas fa-check"></i> Sent';
   btn.classList.add('sent');
   setTimeout(() => {
-    btn.textContent = 'Kirim Pesan';
+    btn.textContent = 'Send Message';
     btn.classList.remove('sent');
   }, 2200);
 });

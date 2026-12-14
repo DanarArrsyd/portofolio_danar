@@ -13,7 +13,7 @@ trackVisit();
         .order('sort_order');
 
       if (error || !data || data.length === 0) {
-        wrapper.innerHTML = `<div class="state-box"><i class="fas fa-triangle-exclamation"></i><p>Gagal memuat data skills.</p></div>`;
+        wrapper.innerHTML = `<div class="state-box"><i class="fas fa-triangle-exclamation"></i><p>Couldn't load the skills. Please refresh the page.</p></div>`;
         return;
       }
 

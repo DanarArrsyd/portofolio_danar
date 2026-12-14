@@ -5,7 +5,7 @@ trackVisit();
 const TYPE_CONFIG = {
   web:    { label: 'Web Dev', icon: 'fas fa-code' },
   design: { label: 'Design',  icon: 'fas fa-pen-ruler' },
-  other:  { label: 'Lainnya', icon: 'fas fa-box-open' },
+  other:  { label: 'Other', icon: 'fas fa-box-open' },
 };
 
 const SITE = 'https://www.edanararrasyid.my.id';
@@ -36,7 +36,7 @@ function markNotIndexable() {
 function describeProject(item) {
   const url = `${SITE}/portfolio-detail.html?id=${encodeURIComponent(item.id)}`;
   const title = `${item.title} — Eka Danar Arrasyid`;
-  const desc = item.description || `Studi kasus project ${item.title} oleh Eka Danar Arrasyid.`;
+  const desc = item.description || `Case study of ${item.title} by Eka Danar Arrasyid.`;
   const image = item.thumbnail_url || `${SITE}/assets/og-planner.png`;
 
   document.title = title;
@@ -59,7 +59,7 @@ function showNotFound() {
   document.getElementById('detailContent').innerHTML = `
     <div class="state-box">
       <i class="fas fa-triangle-exclamation"></i>
-      <p>Project tidak ditemukan.</p>
+      <p>Project not found.</p>
     </div>`;
 }
 
@@ -117,10 +117,10 @@ async function loadDetail() {
   const tagsHtml = (item.tags || []).map(t => `<span class="detail-tag">${t}</span>`).join('');
 
   const sections = [
-    { label: 'Latar Belakang', value: item.background },
-    { label: 'Masalah',        value: item.problem },
-    { label: 'Solusi',         value: item.solution },
-    { label: 'Hasil',          value: item.result },
+    { label: 'Background', value: item.background },
+    { label: 'Problem',        value: item.problem },
+    { label: 'Solution',         value: item.solution },
+    { label: 'Result',          value: item.result },
   ].filter(s => s.value);
 
   // Accordion — section pertama kebuka default biar kolom kanan gak keliatan kosong
@@ -134,7 +134,7 @@ async function loadDetail() {
     </div>`).join('');
 
   const actionLinks = [];
-  if (item.url_live)    actionLinks.push(`<a href="${item.url_live}"    target="_blank" rel="noopener noreferrer" class="detail-btn detail-btn-primary"><i class="fas fa-external-link-alt"></i> Lihat Live</a>`);
+  if (item.url_live)    actionLinks.push(`<a href="${item.url_live}"    target="_blank" rel="noopener noreferrer" class="detail-btn detail-btn-primary"><i class="fas fa-external-link-alt"></i> View Live</a>`);
   if (item.url_github)  actionLinks.push(`<a href="${item.url_github}"  target="_blank" rel="noopener noreferrer" class="detail-btn detail-btn-outline"><i class="fab fa-github"></i> GitHub</a>`);
   if (item.url_behance) actionLinks.push(`<a href="${item.url_behance}" target="_blank" rel="noopener noreferrer" class="detail-btn detail-btn-outline"><i class="fab fa-behance"></i> Behance</a>`);
   if (item.url_figma)   actionLinks.push(`<a href="${item.url_figma}"   target="_blank" rel="noopener noreferrer" class="detail-btn detail-btn-outline"><i class="fab fa-figma"></i> Figma</a>`);

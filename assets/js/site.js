@@ -568,19 +568,19 @@
 
   function buildContextMenu() {
   const CM_ITEMS = [
-    { icon: 'fa-arrow-left',      label: 'Kembali',      action: () => history.back() },
-    { icon: 'fa-rotate-right',    label: 'Muat Ulang',   action: () => location.reload() },
-    { icon: 'fa-link',            label: 'Salin Link',   action: copyLink },
+    { icon: 'fa-arrow-left',      label: 'Back',      action: () => history.back() },
+    { icon: 'fa-rotate-right',    label: 'Reload',   action: () => location.reload() },
+    { icon: 'fa-link',            label: 'Copy Link',   action: copyLink },
     { divider: true },
     { icon: 'fa-house',           label: 'Home',         action: () => goTo('/index.html') },
     { icon: 'fa-briefcase',       label: 'Portfolio',    action: () => goTo('/portfolio.html') },
-    { icon: 'fa-envelope',        label: 'Kontak Gw',    action: () => { location.href = 'mailto:edanararrasyid@gmail.com'; } },
+    { icon: 'fa-envelope',        label: 'Email Me',    action: () => { location.href = 'mailto:edanararrasyid@gmail.com'; } },
   ];
 
   function copyLink(menuEl) {
     navigator.clipboard?.writeText(location.href).then(() => {
       const item = menuEl.querySelector('[data-copy] span');
-      if (item) { item.textContent = 'Tersalin!'; }
+      if (item) { item.textContent = 'Copied!'; }
       setTimeout(hideMenu, 600);
     }).catch(hideMenu);
   }
@@ -590,7 +590,7 @@
   cm.setAttribute('role', 'menu');
   cm.innerHTML = CM_ITEMS.map(it => it.divider
     ? '<div class="ctx-divider"></div>'
-    : `<button class="ctx-item" role="menuitem" ${it.label === 'Salin Link' ? 'data-copy' : ''}>
+    : `<button class="ctx-item" role="menuitem" ${it.label === 'Copy Link' ? 'data-copy' : ''}>
          <i class="fas ${it.icon}"></i><span>${it.label}</span>
        </button>`
   ).join('');
@@ -603,7 +603,7 @@
     const btn = cmButtons[btnIdx++];
     btn.addEventListener('click', e => {
       e.stopPropagation();
-      if (it.label === 'Salin Link') { it.action(cm); return; }
+      if (it.label === 'Copy Link') { it.action(cm); return; }
       hideMenu();
       it.action();
     });

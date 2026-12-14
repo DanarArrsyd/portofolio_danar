@@ -11,7 +11,7 @@ trackVisit();
       ]);
 
       if (profRes.error || !profRes.data) {
-        el.innerHTML = `<div class="state-box"><i class="fas fa-triangle-exclamation"></i><p>Gagal memuat data profil.</p></div>`;
+        el.innerHTML = `<div class="state-box"><i class="fas fa-triangle-exclamation"></i><p>Couldn't load the profile. Please refresh the page.</p></div>`;
         return;
       }
 
@@ -33,7 +33,7 @@ trackVisit();
       const yearsLearning = eduStart ? (new Date().getFullYear() - eduStart) : '—';
 
       const birthDate = p.birth_date
-        ? new Date(p.birth_date).toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' })
+        ? new Date(p.birth_date).toLocaleDateString('en-GB', { day: '2-digit', month: 'long', year: 'numeric' })
         : '—';
 
       // Photo
@@ -76,13 +76,13 @@ trackVisit();
 
       // Info rows — label kiri / nilai kanan
       const infoRows = [
-        { label: 'Tanggal Lahir', value: birthDate },
-        { label: 'Usia',          value: `${age} tahun` },
-        { label: 'Domisili',      value: p.city || '—' },
+        { label: 'Date of Birth', value: birthDate },
+        { label: 'Age',           value: `${age} years old` },
+        { label: 'Based in',      value: p.city || '—' },
         { label: 'Email',         value: p.email ? `<a href="mailto:${p.email}">${p.email}</a>` : '—' },
         p.phone ? { label: 'WhatsApp', value: `<a href="tel:${p.phone}">+${String(p.phone).replace(/\D/g,'')}</a>` } : null,
-        { label: 'Status',        value: `<span class="about-status"><span class="about-status-dot"></span>Mahasiswa Aktif</span>` },
-        { label: 'Lama Belajar',  value: `${yearsLearning}+ tahun` },
+        { label: 'Status',        value: `<span class="about-status"><span class="about-status-dot"></span>Active Student</span>` },
+        { label: 'Studying for',  value: `${yearsLearning}+ years` },
       ].filter(Boolean);
 
       const infoRowsHtml = infoRows.map(r => `
@@ -101,7 +101,7 @@ trackVisit();
             <p class="about-edu-school">${e.school_name}</p>
             <p class="about-edu-major">${e.major || ''}</p>
           </div>
-          <span class="about-edu-year ${e.is_active ? 'now' : ''}">${e.year_start} — ${e.is_active ? 'Sekarang' : (e.year_end || '')}</span>
+          <span class="about-edu-year ${e.is_active ? 'now' : ''}">${e.year_start} — ${e.is_active ? 'Present' : (e.year_end || '')}</span>
         </div>`).join('');
 
       el.innerHTML = `
@@ -122,31 +122,31 @@ trackVisit();
             </div>
           </section>
 
-          <!-- Informasi Personal -->
+          <!-- Personal information -->
           <section class="about-section">
-            <span class="about-section-label">Informasi <br>Personal</span>
+            <span class="about-section-label">Personal <br>Information</span>
             <div class="about-section-body">${infoRowsHtml}</div>
           </section>
 
-          <!-- Minat -->
+          <!-- Interests -->
           <section class="about-section">
-            <span class="about-section-label">Minat &amp; <br>Ketertarikan</span>
+            <span class="about-section-label">Interests</span>
             <div class="about-section-body">
               <div class="about-interests">${interestsHtml}</div>
             </div>
           </section>
 
-          <!-- Pendidikan -->
+          <!-- Education -->
           ${eduRowsHtml ? `
           <section class="about-section">
-            <span class="about-section-label">Riwayat <br>Pendidikan</span>
+            <span class="about-section-label">Education</span>
             <div class="about-section-body">${eduRowsHtml}</div>
           </section>` : ''}
 
-          <!-- Sosial -->
+          <!-- Social links -->
           ${socialLinksHtml ? `
           <section class="about-section">
-            <span class="about-section-label">Temukan <br>Gw Di</span>
+            <span class="about-section-label">Find <br>Me On</span>
             <div class="about-section-body">
               <div class="about-socials">${socialLinksHtml}</div>
             </div>

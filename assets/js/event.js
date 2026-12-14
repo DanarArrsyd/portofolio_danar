@@ -2,7 +2,7 @@ import { supabase } from '../../supabase.js?v=a77a873f';
 import { trackVisit } from './analytics-track.js';
 trackVisit();
 
-    const typeLabel = { org: 'Organisasi', event: 'Event', comp: 'Kompetisi' };
+    const typeLabel = { org: 'Organization', event: 'Event', comp: 'Competition' };
     const typeBadge = { org: 'badge-org',  event: 'badge-event', comp: 'badge-comp' };
     const typeIcon  = { org: 'fas fa-users', event: 'fas fa-calendar-check', comp: 'fas fa-trophy' };
 
@@ -16,7 +16,7 @@ trackVisit();
         .order('sort_order');
 
       if (error || !data || data.length === 0) {
-        grid.innerHTML = `<div class="state-box" style="grid-column:1/-1"><i class="fas fa-triangle-exclamation"></i><p>Gagal memuat data event.</p></div>`;
+        grid.innerHTML = `<div class="state-box" style="grid-column:1/-1"><i class="fas fa-triangle-exclamation"></i><p>Couldn't load the events. Please refresh the page.</p></div>`;
         return;
       }
 
@@ -34,7 +34,7 @@ trackVisit();
     function renderCards(data) {
       const grid = document.getElementById('eventGrid');
       if (data.length === 0) {
-        grid.innerHTML = `<div class="state-box" style="grid-column:1/-1"><i class="fas fa-calendar-days"></i><p>Tidak ada data.</p></div>`;
+        grid.innerHTML = `<div class="state-box" style="grid-column:1/-1"><i class="fas fa-calendar-days"></i><p>Nothing in this category yet.</p></div>`;
         return;
       }
 
@@ -44,7 +44,7 @@ trackVisit();
           ? `<img src="${e.image_url}" alt="${e.name}" loading="lazy">`
           : `<div class="event-img-placeholder">
                <div class="placeholder-icon-wrap"><i class="fas fa-image"></i></div>
-               <span class="placeholder-text">Foto Kegiatan</span>
+               <span class="placeholder-text">Event photo</span>
              </div>`;
 
         const d = delay; delay += 0.1;

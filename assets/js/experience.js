@@ -18,7 +18,7 @@ trackVisit();
       // Tambah toggle button kalau di mobile dan lebih dari 4 poin
       if (isMobile() && points.length > 4) {
         return list + `<button class="exp-toggle" type="button">
-          <i class="fas fa-chevron-down"></i> Lihat selengkapnya
+          <i class="fas fa-chevron-down"></i> Show more
         </button>`;
       }
 
@@ -36,7 +36,7 @@ trackVisit();
       if (error || !data || data.length === 0) {
         grid.innerHTML = `<div class="state-box" style="grid-column:1/-1">
           <i class="fas fa-triangle-exclamation"></i>
-          <p>Gagal memuat data experience.</p>
+          <p>Couldn't load the experience. Please refresh the page.</p>
         </div>`;
         return;
       }
@@ -60,14 +60,14 @@ trackVisit();
       grid.innerHTML = data.map(e => {
         const tags  = (e.tags || []).map(t => `<span class="exp-tag">${t}</span>`).join('');
         const badge = e.is_active
-          ? `<span class="exp-badge aktif"><span class="badge-dot"></span>Aktif</span>`
-          : `<span class="exp-badge selesai">Selesai</span>`;
+          ? `<span class="exp-badge aktif"><span class="badge-dot"></span>Current</span>`
+          : `<span class="exp-badge selesai">Completed</span>`;
 
         const d = delay; delay += 0.08;
         return `
           <section class="exp-row" style="animation:cardIn .5s ease ${d}s forwards">
             <div class="exp-row-side">
-              <span class="exp-period">${e.period_start} — ${e.period_end || 'Saat Ini'}</span>
+              <span class="exp-period">${e.period_start} — ${e.period_end || 'Present'}</span>
               ${e.duration ? `<span class="exp-duration">${e.duration}</span>` : ''}
               ${badge}
             </div>
@@ -90,11 +90,11 @@ trackVisit();
     if (isCollapsed) {
       list.classList.remove('collapsed');
       btn.classList.add('expanded');
-      btn.innerHTML = '<i class="fas fa-chevron-down"></i> Tampilkan lebih sedikit';
+      btn.innerHTML = '<i class="fas fa-chevron-down"></i> Show less';
     } else {
       list.classList.add('collapsed');
       btn.classList.remove('expanded');
-      btn.innerHTML = '<i class="fas fa-chevron-down"></i> Lihat selengkapnya';
+      btn.innerHTML = '<i class="fas fa-chevron-down"></i> Show more';
     }
   }
 
